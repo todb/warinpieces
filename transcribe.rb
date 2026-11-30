@@ -35,7 +35,7 @@ CHAPTER_MARKER = /\[\[\[CHAPTER_([IVX]+)\]\]\]/
 RULES = [
   "# Quoted utterances are sentences",
   "# Reporting clauses are sentences",
-  "# Utterances that end with elipses (...) end the sentence",
+  "# Utterances that end with elipses (...) end the sentence; a terminator immediately followed by an ellipsis (e.g. '!...') keeps the ellipsis attached",
   "# A colon that introduces a new quoted utterance ends the sentence there; other colons (like em-dashes and semicolons) keep a compound sentence as one",
   "# Sentence boundaries follow terminal punctuation otherwise",
   "# Line-end hyphenated words (which might be broken with a ¬ or - character) must be rejoined when transcribing per page.",
@@ -129,8 +129,10 @@ def normalize_text(raw_text)
   text.gsub!(/\n\s*([IVX]+)\s*\n/) { " [[[CHAPTER_#{$1}]]] " }
 
   # Skip leading sentence fragment: find first complete sentence
-  # (i.e., skip everything up to and including the first period/!/?)
-  text.sub!(/^[^.!?]*?[.!?]\s+/, '')
+  # (i.e., skip everything up to and including the first period/!/?).
+  # Don't strip if the text starts with a quote — that means we're already
+  # at the start of a complete quoted sentence (e.g. "'Why, you! ...").
+  text.sub!(/^[^.!?]*?[.!?]\s+/, '') unless text.match?(/\A['"'"‘’“”]/)
 
   # Normalize Unicode quotes to ASCII (curly single/double quotes -> ' and ")
   text.gsub!(/[\u{2018}\u{2019}\u{201A}\u{201B}]/, "'")
@@ -214,6 +216,19 @@ def consume_chapter_marker(sentences, text, pos)
   pos
 end
 
+def absorb_trailing_ellipsis(text, pos)
+  # If pos is immediately followed (possibly with one space) by an ellipsis,
+  # advance past it and return the new position.  Keeps "you!..." together
+  # rather than splitting the ellipsis off as its own standalone sentence.
+  peek = pos
+  peek += 1 while peek < text.length && text[peek] == ' '
+  if (elen = ellipsis_length_at(text, peek))
+    peek + elen
+  else
+    pos
+  end
+end
+
 def absorb_immediate_close(text, pos, quote_char, already_closed)
   # After a quote-scan segment breaks (on an ellipsis or other terminal
   # punctuation), check whether the quote's closing mark sits right there
@@ -266,6 +281,7 @@ def consume_quote(sentences, text, pos)
 
     if sentence_end_punct?(text, pos)
       pos += 1
+      pos = absorb_trailing_ellipsis(text, pos)
       break
     end
 
@@ -311,6 +327,7 @@ def consume_quote_continuation(sentences, text, pos, quote_char)
 
     if sentence_end_punct?(text, pos)
       pos += 1
+      pos = absorb_trailing_ellipsis(text, pos)
       break
     end
 
