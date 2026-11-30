@@ -1,0 +1,52 @@
+# Quoted utterances are sentences
+# Reporting clauses are sentences
+# Utterances that end with elipses (...) end the sentence; a terminator immediately followed by an ellipsis (e.g. '!...') keeps the ellipsis attached
+# A colon that introduces a new quoted utterance ends the sentence there; other colons (like em-dashes and semicolons) keep a compound sentence as one
+# Sentence boundaries follow terminal punctuation otherwise
+# Line-end hyphenated words (which might be broken with a ¬ or - character) must be rejoined when transcribing per page.
+# Numbering restarts at each chapter start
+# Pages start with the first full complete sentence
+# See README.md in the source repo for more.
+
+103. 'Why, you! . . .
+104. And in such society too,'
+105. he said to Pierre.
+106. 'I knew you would be here,'
+107. answered Pierre.
+108. 'I'm coming to supper with you,'
+109. he added in an undertone, not to interrupt the vicomte who was still talking.
+110. 'Can I?'
+111. 'Oh no, impossible,'
+112. said Prince Andrey, laughing, with a squeeze of his hand giving Pierre to understand that there was no need to ask.
+113. He would have said something more, but at that instant Prince Vassily and his daughter got up and the two young men rose to make way for them.
+114. 'Pardon me, my dear vicomte,'
+115. said Prince Vassily in French, gently pulling him down by his sleeve to prevent him from getting up from his seat.
+116. 'This luckless fete at the ambassador's deprives me of a pleasure and interrupts you.
+117. I am very sorry to leave your enchanting party,'
+118. he said to Anna Pavlovna.
+119. His daughter, Princess Ellen, lightly holding the folds of her gown, passed between the chairs, and the smile glowed more brightly than ever on her handsome face.
+120. Pierre looked with rapturous, almost frightened eyes at this beautiful creature as she passed them.
+121. 'Very lovely!'
+122. said Prince Andrey.
+123. 'Very,'
+124. said Pierre.
+125. As he came up to them, Prince Vassily took Pierre by the arm, and addressing Anna Pavlovna:
+126. 'Get this bear into shape for me,'
+127. he said.
+128. 'Here he has been staying with me for a month, and this is the first time I have seen him in society.
+129. Nothing's so necessary for a young man as the society of clever women.'
+# Chapter 4
+1. Anna Pavlovna smiled and promised to look after Pierre, who was, she knew, related to Prince Vassily on his father's side.
+2. The elderly lady, who had been till then sitting by the aunt, got up hurriedly, and overtook Prince Vassily in the hall.
+3. All the affectation of interest she had assumed till now vanished.
+4. Her kindly, careworn face expressed nothing but anxiety and alarm.
+5. 'What have you to tell me, prince, of my Boris?'
+6. she said, catching him in the hall.
+7. 'I can't stay any longer in Petersburg.
+8. Tell me what news am I to take to my poor boy?'
+9. Although Prince Vassily listened reluctantly and almost uncivilly to the elderly lady and even showed signs of impatience, she gave him an ingratiating and appealing smile, and to prevent his going away she took him by the arm.
+10. 'It is nothing for you to say a word to the Emperor, and he will be transferred at once to the Guards,'
+11. she implored.
+12. 'Believe me, I will do all I can, princess,'
+13. answered Prince Vassily; 'but it's not easy for me to petition the Emperor.
+14. I should advise you to apply to Rumyantsov, through Prince Galitsin; that would be the wisest course.
